@@ -1,0 +1,5 @@
+*.gif
+.venv/
+gradio-env/
+__pycache__/
+.vscode/
