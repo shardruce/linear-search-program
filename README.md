@@ -37,6 +37,6 @@ Step 3: Click the provided buttons for commands.
 
 ---
 
-## Hugging Face Link
+## Hugging Face Link: https://huggingface.co/spaces/angelichorus/linear-search-program
 
 This program was made by Jesse Mastrogiacomo, the code was written by the individual, and used the library called Gradio. Gradio was created by a team of the following people: Abubakar Abid, Ali Abdalla, Ali Abid, and Dawood Khan.
