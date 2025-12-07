@@ -38,8 +38,8 @@ def greet(student : Student):
 def find_student(num : str):
     for student in total_students:
         if student.num == num:
-            return "Student Found: " + student.name + " Look below to see how this algorithm was done!", "anim.gif"
-    return "Student not found!", None
+            return "Student Found: " + student.name + " Look below to see how this algorithm was done!", gr.update(value="anim.gif", visible=True)
+    return "Student not found!", gr.update(value=None, visible=False)
 
 
 with gr.Blocks() as interface:
@@ -54,7 +54,7 @@ with gr.Blocks() as interface:
     show_button = gr.Button("Show all Students!")
     clear_button = gr.Button("Clear all students!")
     find_button = gr.Button("Find Student!")
-    gif_display = gr.Image() 
+    gif_display = gr.Image(visible=False) 
     
     create_button.click(
         fn = create_student,
