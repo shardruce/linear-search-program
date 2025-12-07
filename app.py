@@ -1,23 +1,23 @@
 import gradio as gr
 class Student:
-    def __init__(self, name, age, num):
+    def __init__(self, name, age, num): # Constructor for a Student Object
         self.name = name
         self.num = num
         self.age = age
 
-total_students = []
+total_students = [] # List to keep track of each student object.
 
 def create_student(name: str, age : str, num : str):
     for student in total_students:
-        if num == student.num:
+        if num == student.num: # Goes through a linear search to check if that student number is already used.
             return "Student number already used! This was checked by linearly checking each num attribute of a Student object until a match was found."
     
-    if not name or not age or not num: 
+    if not name or not age or not num: # Handles when the text boxes may be empty.
         return "Please enter all credentials! Try again."
     elif not num.isdigit() or not age.isdigit() or name.isdigit():
         return "Please enter valid information for creating a student!"
     else:
-        curr_student = Student(name, age, num)
+        curr_student = Student(name, age, num) # Creates student object
         total_students.append(curr_student)
         return greet(curr_student)
     
@@ -26,22 +26,25 @@ def show_students():
     if len(total_students) > 0:
         return str(info)
     else:
-        return "No students present."
+        return "No students present." # Handles when no students are present. 
 
 def clear_students():
     total_students.clear()  
-    return "", "", "", "", "", "", None
+    return "", "", "", "", "", "", None # Clears everything. 
 
 def greet(student : Student):
     return "Yay! Valid Student! Welcome " + student.name + "!"
 
 def find_student(num : str):
+    # Linearly searches each student until that student is found. 
     for student in total_students:
-        if student.num == num:
+        if student.num == num: 
             return "Student Found: " + student.name + " Look below to see how this algorithm was done!", "anim.gif"
+    return "No student found! Try again." # Handles when no student number inputted is found. 
 
 
 with gr.Blocks() as interface:
+    # Basic initalization for the buttons, textboxs, and custom HTML code. 
     title = gr.HTML("<center><h1>Linear Search Program</h1></center>")
     name = gr.Textbox(label = "Name: ")
     age = gr.Textbox(label = "Age: ")
@@ -54,7 +57,8 @@ with gr.Blocks() as interface:
     clear_button = gr.Button("Clear all students!")
     find_button = gr.Button("Find Student!")
     gif_display = gr.Image() 
-    
+
+    # Below are button click initializations, to determine what the parameters and the specified buttons. 
     create_button.click(
         fn = create_student,
         inputs = [name, age, num],
