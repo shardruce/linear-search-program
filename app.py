@@ -38,7 +38,7 @@ def greet(student : Student):
 def find_student(num : str):
     for student in total_students:
         if student.num == num:
-            return "Student Found: " + student.name + " Look below to see how this algorithm was done!", anim.gif
+            return "Student Found: " + student.name + " Look below to see how this algorithm was done!", "anim.gif"
 
 
 with gr.Blocks() as interface:
